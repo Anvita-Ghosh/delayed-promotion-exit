@@ -1,0 +1,29 @@
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{Person-month hazard model, definition (a): monthly exit (pp) on Delayed, UOI and their interaction}\label{tab:hazard_a}
+\begin{tabular}{p{4.7cm}*{6}{>{\centering\arraybackslash}p{1.55cm}}}\toprule
+ & (1) & (2) & (3) & (4) & (5) & (6) \\
+ & Baseline & + indiv.\ \& job & + firm controls & + industry $\delta_k$ & firm FE $\lambda_j$ & UOI-2 \\\midrule
+Delayed ($\beta_1$) & $-$0.25$^{***}$ & $-$0.41$^{***}$ & $-$0.39$^{***}$ & $-$0.38$^{***}$ & $-$0.42$^{***}$ & $-$0.21$^{***}$ \\
+ & (0.08) & (0.06) & (0.05) & (0.05) & (0.06) & (0.04) \\
+Delayed $\times$ UOI ($\beta_2$) & $-$0.16 & $-$0.16 & $-$0.16 & $-$0.15 & $-$0.18 & $-$0.12 \\
+ & (0.03) & (0.03) & (0.03) & (0.03) & (0.02) & (0.06) \\
+UOI ($\beta_3$) & 0.31$^{***}$ & 0.30$^{***}$ & 0.26$^{***}$ & 0.27$^{***}$ & abs. & 0.22$^{**}$ \\
+ & (0.04) & (0.04) & (0.04) & (0.05) &  & (0.09) \\
+Implied 24-month $\beta_1$ (pp) & $-$5.3 & $-$8.3 & $-$8.0 & $-$7.8 & $-$8.6 & $-$4.1 \\
+Implied 24-month $\beta_2$ (pp) & $-$3.6 & $-$3.6 & $-$3.4 & $-$3.3 & $-$4.0 & $-$2.4 \\
+$p$, $H_0{:}\ \beta_1=0$ (clustered) & 0.001 & $<$0.001 & $<$0.001 & $<$0.001 & $<$0.001 & $<$0.001 \\
+$p$, $H_0{:}\ \beta_2\le 0$ (clustered, one-sided) & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 0.965 \\
+$p$, $H_0{:}\ \beta_2\le 0$ (wild bootstrap) & 1.000 & 0.999 & 0.999 & 0.998 & 1.000 & 0.915 \\
+Person-months & 25{,}264{,}026 & 25{,}264{,}026 & 25{,}264{,}026 & 25{,}264{,}026 & 25{,}264{,}026 & 25{,}264{,}026 \\
+Firms (clusters) & 127 & 127 & 127 & 127 & 127 & 127 \\
+$R^2$ & 0.0018 & 0.0023 & 0.0024 & 0.0025 & 0.0028 & 0.0022 \\
+\midrule
+UOI version & UOI-hat & UOI-hat & UOI-hat & UOI-hat & UOI-hat & UOI-2 \\
+Individual \& job controls & -- & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ \\
+Firm controls & -- & -- & $\bullet$ & $\bullet$ & abs. & $\bullet$ \\
+Industry effects $\delta_k$ & -- & -- & -- & $\bullet$ & abs. & $\bullet$ \\
+Firm effects $\lambda_j$ & -- & -- & -- & -- & $\bullet$ & -- \\
+Months-in-grade bands & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ \\
+\bottomrule\end{tabular}
+\par\smallskip\parbox{\linewidth}{\footnotesize Linear probability model on person-months 2017-01 to 2024-12; outcome = 100 $\times$ exit in the month (pp per month); Delayed switches on in the month the spell passes its peer-group P75. Implied 24-month effects use $1-(1-h)^{24}$. Standard errors clustered by firm $j$ in parentheses. $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$; stars on $\beta_1$ and $\beta_3$ use the two-sided clustered $p$, stars on $\beta_2$ the one-sided wild-bootstrap $p$ ($H_1{:}\ \beta_2>0$). abs.\ = absorbed by firm effects. Wild bootstrap: wild-cluster restricted, 9,999 Rademacher draws. Column (6) replaces UOI-hat with the ratings-only UOI-2. \emph{Source:} authors' calculations (corrected exit coding; UOI-hat).}
+\end{table}

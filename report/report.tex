@@ -1,0 +1,375 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,longtable,array}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{enumitem}\usepackage{placeins,float}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{microtype}
+\setlist{itemsep=2pt,topsep=3pt}
+\setlength{\parskip}{3pt}
+\renewcommand{\arraystretch}{1.08}
+\graphicspath{{figures/}}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.6}\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}\setcounter{totalnumber}{5}\setlength{\textfloatsep}{10pt plus 2pt}\setlength{\floatsep}{8pt plus 2pt}
+\input{generated/numbers.tex}
+\input{generated/numbers_v12.tex}
+\input{generated/numbers_v13.tex}
+\newcommand{\src}[1]{\par\vspace{2pt}{\footnotesize\emph{Source:} #1}}
+
+\title{\textbf{Delayed Promotion, Up-or-Out Culture and Employee Exit}\\[4pt]
+\large Career-based incentives and promotion tournaments in Indian firm personnel data}
+\author{Group 13 \,·\, Personnel Economics\\ Anvita Ghosh \quad Twisha Agrawal}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Under an up-or-out contract, employees who miss the promotion window are expected to leave. We ask whether a firm's up-or-out culture changes the association between a delayed promotion and leaving. We link a job-history panel to employee reviews for 127 Indian firms. A spell is \emph{Delayed} once it has run past the 75th-percentile promotion wait of its own peer group. Culture is proxied by an Up-or-Out Index (UOI) built from reviews and calibrated on past exit. We compare delayed employees with peers already promoted at the same point, among spells whose threshold date falls in 2017--2024. Delayed employees who are still at the firm leave \emph{less} often over the next 24 months (\mOneMin{} to \mOneMax{} pp). We find no robust evidence that delay is followed by more exit in high-UOI firms: the interaction is \mTwoMin{} to \mTwoMax{} pp per SD, with two-sided wild-bootstrap $p$ of \mTwoWMin{} to \mTwoWMax. The positive interaction in our original, smaller sample does not carry over. The two samples differ by start cohort more than by ladder length, and both the original estimate and the difference depend on two very large firms. Two problems limit what can be concluded: high-UOI firms lose many more people \emph{before} the promotion is late, and we have not shown that the index measures up-or-out practice. These are associations, not causal effects.
+\end{abstract}
+
+\section{Motivation and research question}\label{sec:motivation}
+In law firms, consultancies and academia, missing the promotion window is not merely disappointing: associates who do not make partner are expected to leave. This contract has a name, \emph{up-or-out}. Most companies do not run it so explicitly. We want to know which ones quietly do anyway, and whether it shows up in who leaves after being passed over:
+
+\begin{quote}\emph{Does a firm's up-or-out culture change what a delayed promotion means for an employee's decision to leave?}\end{quote}
+
+\paragraph{Hypotheses.} With $\text{UOI}_j$ the firm's culture index in SD units:
+\begin{itemize}
+\item \textbf{H1 (delay on its own):} $H_0{:}\ \beta_1 = 0$, two-sided. This tests whether delayed promotion is associated with leaving at a firm with an \emph{average} index (UOI $=0$ is the mean across firms, not the absence of an up-or-out culture). A non-zero $\beta_1$ would point to signalling or selection rather than to the up-or-out contract.
+\item \textbf{H2 (culture amplifies delay):} $H_0{:}\ \beta_2 \le 0$ against $H_1{:}\ \beta_2 > 0$, one-sided. The higher a firm's UOI, the more strongly a delayed promotion should be associated with exit.
+\end{itemize}
+
+\paragraph{Literature.} Prior work treats promotions as tournament prizes whose timing signals ability to both the employee and the outside market, and shows that firms differ persistently in how they manage people. In rank-order tournaments (Lazear and Rosen, 1981) promotions are prizes whose value, not only the wage, motivates effort, so losing a round is informative. Tournament mobility in organisations (Rosenbaum, 1979; Gibbons and Waldman, 1999) means that early promotion outcomes shape later trajectories and that promotion timing is a public signal of ability. Evidence from the internal labour market of a single firm (Baker, Gibbs and Holmstrom, 1994) documents promotion fast tracks, while exit rates vary little with tenure or salary. Promotions also act as incentives as much as assignments (Benson, Li and Shue, 2019). Theory explains up-or-out contracts as a commitment that protects workers' investment in firm-specific skill (Kahn and Huberman, 1988) and shows that the retention decision itself is a signal of productivity (Waldman, 1990). The closest direct evidence points towards our H1 alternative: in one large firm, rejected internal applicants were nearly twice as likely to leave as those hired internally or those who had not applied (Dlugos and Keller, 2021). That study observes an explicit rejection. We observe only a long wait, which may be a weaker signal. Existing evidence on up-or-out dynamics comes primarily from law, consulting and academia. We test whether the mechanism holds across a broad, multi-firm Indian panel, measuring the firm-level culture directly from employee reviews instead of assuming it, and asking whether it moderates the link between delay and exit.
+
+\section{Data}\label{sec:data}
+\paragraph{Sources.} (i) A job-history panel of 41.8M title spells for 11.2M workers at 1.49M employers, with start and end dates by month and a vendor-coded seniority level (1--7). (ii) 1.72M employee reviews of 1,830 listed firms from 2017 to 2026, with 1--5 star ratings (including promotions and job security) and written likes and dislikes. The two sources are linked by employer name, giving \textbf{127 firms} (at least 200 reviews and 2,000 workers each).
+
+\paragraph{Unit of observation and exit.} One observation $i$ is one job spell of one employee at firm $j$: one title at one seniority level. $\text{Exit}_{ijt}$ measures whether the employee leaves firm $j$ within 24 months of the threshold date $t$ (defined in Section~\ref{sec:delayed}). Exit is coded from each person's stay at the firm, so \textbf{internal moves are not exits}. $\text{UOI}_j$ is a firm-level index: the same value for every spell at firm $j$.
+
+\paragraph{Sample.} Table~\ref{tab:funnel} takes the job spells to the estimation sample for definition (a). A spell enters if the person is still at the firm at the threshold date $t$ and can be followed for 24 months. Mean exit within 24 months is \exitA{} pp. This is the sample as first presented; Section~\ref{sec:v12} rebuilds it by threshold date.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{From job spells to the estimation sample (definition (a), P75)}\label{tab:funnel}
+\begin{tabular}{p{10.5cm}r}\toprule
+Stage & Spells \\\midrule
+Spell panel, 127 firms (starts 2010-01 to 2024-05) & 4{,}364{,}615 \\
+Estimation window (starts 2017-01 or later) & 2{,}885{,}203 \\
+Mid-career: 6--15 years of labour-market experience & 692{,}721 \\
+At risk: still at the firm at threshold $t$; 24 months of follow-up & \NA \\\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\footnotesize Final sample: \NA{} spells at \firmsA{} firms; \delA\% Delayed; mean exit within 24 months \exitA{} pp. \emph{Source:} authors' calculations from the job-history panel and employee-review data.}
+\end{table}
+
+\section{Delayed promotion: how we measure it}\label{sec:delayed}
+\paragraph{Definitions.} A promotion is late only relative to comparable peers. Peers share (a) the same firm, level and job family; (b) the same firm and level; (c) the same firm and job family; or (d) the same job family and level at any firm. Job families are 11 groups assigned from title rules with a text-based fallback.
+
+\paragraph{Classification rule.} Within each peer group we take the Kaplan--Meier P75 (Kaplan and Meier, 1958): the 75th-percentile promotion wait among peers who are eventually promoted. \textbf{A spell longer than its group's P75 is Delayed $=1$; otherwise 0.} The threshold date $t$ is the spell start plus the group P75. The P50, the median wait, is shown for reference only. Conditioning on eventual promotion is necessary because about 89\% of spells end without one. The P75 wait rises from about 50 months at level 1 to 95--100 months at levels 3--5 and differs widely across firms and families, from under 30 to almost 190 months, so the benchmark must be group-specific (Appendix Figure~\ref{fig:km}). A peer group is usable if it has at least 100 spells and 30 promotions; a spell whose group is too small is benchmarked against the next coarser group.
+
+\paragraph{Worked example.} Take definition (a), which has 846 usable groups. A level-2 employee at Bosch in operations has spent 90 months in grade without a promotion. The peer group (Bosch, level 2, operations) has a P50 of 49 months and a P75 of 80 months. Since $90>80$, Delayed $=1$ (Figure~\ref{fig:example}). Had the same employee been at Asian Paints, they would not have been flagged: Asian Paints' level-2 operations group is too small to be usable, so the employee is compared with Asian Paints at level 2, whose P75 is 193 months.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.72\linewidth]{deck_fig1_worked_example.png}
+\caption{Time in grade (months) against the P75 of the employee's own peer group (level 2 $\times$ Bosch $\times$ operations)}\label{fig:example}
+\src{Kaplan and Meier (1958); authors' calculations. The employee and the 90 months are illustrative; the group values are estimated.}
+\end{figure}
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Four ways to define peers, and the regression sample each gives (P75, 24-month exit window)}\label{tab:defs}
+\begin{tabular}{clrrrr}\toprule
+Cell & Peers share the same \dots & Usable groups & At-risk spells & Firms & Share Delayed \\\midrule
+(a) & firm $j$, level $l$ and job family & 846 & \NA & \firmsA & \delA\% \\
+(b) & firm $j$ and level $l$ & 427 & \NB & \firmsB & \delB\% \\
+(c) & firm $j$ and job family & 552 & \NC & \firmsC & \delC\% \\
+(d) & job family and level $l$ & 58 & \ND & \firmsD & \delD\% \\\bottomrule
+\end{tabular}
+\src{authors' calculations.}
+\end{table}
+
+\section{The Up-or-Out Index}\label{sec:uoi}
+\paragraph{Construction.} Up-or-out culture is not reported anywhere, so we proxy it with what employees write. Text has been used to measure culture before, though from earnings-call transcripts rather than employee reviews (Li, Mai, Shen and Yan, 2021). The index rests on two review ratings: the mean 1--5 rating of promotion opportunities and the mean 1--5 rating of job security at firm $j$. A high rating on either lowers UOI, so firms whose employees rate both promotion prospects and job security low have a high UOI. The index used in the regressions, \emph{UOI-hat}, is a two-step version (Appendix Table~\ref{tab:calib}). In step 1, each firm's excess exit rate among non-promoted spells in a 2010--16 calibration window is regressed on its review signals (the two reverse-coded ratings and the share of reviews using complaint language). In step 2, UOI-hat is the fitted value, shrunk toward the sector mean and standardised to one score per firm (mean 0, SD 1; higher = more up-or-out). The non-promoted exit rate does not enter as a variable, but it does set the weights: UOI-hat is the part of past non-promoted exit that reviews predict, and Section~\ref{sec:v12} shows what that implies. UOI-hat loads mainly on job security (step-1 weights: job security 0.033, promotions 0.022, complaint share $-$0.027).
+
+\paragraph{Who ranks where.} Figure~\ref{fig:rank} shows the 15 highest- and lowest-UOI firms on the index used in every regression. The top mixes private banks and fintech (Paytm, RBL Bank, IndusInd Bank) with mid-sized IT firms (R Systems, Allied Digital, Coforge, Hexaware, Kellton). The bottom mixes manufacturers (Hindalco, Maruti Suzuki, UltraTech, Thermax) with the two largest IT employers: \textbf{TCS has the lowest index of all 127 firms} and Infosys is fifth lowest, because job security is rated highly there although promotions are not (Figure~\ref{fig:ratings}). The seven public-sector firms average \psuU{} SD against \nonpsuU{} for the others. The presentation showed a different, descriptive version of the index, which ranks firms quite differently; it is kept in Appendix Figure~\ref{fig:oldrank} for reference only.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.64\linewidth]{v13_uoihat_ranking.png}
+\caption{UOI-hat: the 15 highest and 15 lowest of 127 firms (SD units; hatched = public sector)}\label{fig:rank}
+\src{authors' calculations from 990{,}317 employee reviews at the 127 firms.}
+\end{figure}
+
+\paragraph{UOI and the two ratings.} The promotions and job-security ratings move together ($r=0.56$ across the 127 firms). UOI-hat follows job security much more closely than promotions, so it is best read as \emph{review-based job insecurity}, calibrated on past exit.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.66\linewidth]{v13_uoihat_ratings.png}
+\caption{Mean job-security rating against mean promotions rating, 127 firms; highest and lowest 15 on UOI-hat labelled}\label{fig:ratings}
+\src{authors' calculations.}
+\end{figure}
+
+\paragraph{Do high-UOI firms delay more?} No. UOI-hat is uncorrelated with a firm's share of mid-career spells flagged Delayed ($r=+0.02$, $-0.01$, $-0.01$, $-0.03$ for (a)--(d); Figure~\ref{fig:uoidelay}).
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{v13_uoihat_vs_delay.png}
+\caption{Firm share of mid-career spells flagged Delayed (P75) against UOI-hat, definitions (a)--(d)}\label{fig:uoidelay}
+\src{authors' calculations.}
+\end{figure}
+
+\section{Empirical strategy}\label{sec:strategy}
+\paragraph{Regression.} For spell $i$ at firm $j$ in industry $k$ with threshold date $t$:
+\begin{equation}
+\text{Exit}_{ijt} = \alpha + \beta_1\,\text{Delayed}_{ijt} + \beta_2\,(\text{Delayed}_{ijt}\times \text{UOI}_j) + \beta_3\,\text{UOI}_j + \gamma' X_{ijt} + \delta_k + \lambda_j + \varepsilon_{ijt}.
+\end{equation}
+Exit is 100 if individual $i$ leaves firm $j$ within 24 months of $t$; Delayed is 1 if spell $i$ has run past its peer P75; UOI is in SD units. $\beta_1$ is the association of delay with exit at the average firm, UOI $=0$ (Test 1: $H_0{:}\ \beta_1=0$, two-sided). $\beta_2$ is the change in that association per SD of UOI (Test 2: $H_0{:}\ \beta_2\le0$ against $\beta_2>0$, one-sided). $\beta_3$ is the association of UOI with exit among on-time spells. Controls $X$: experience and experience$^2$ (individual, years from career start); seniority level $l$ and job family $f$ (11 families) (job); log firm size and log review volume (firm). $\delta_k$ are industry (2-digit NAICS) effects and $\lambda_j$ firm effects; $\lambda_j$ absorbs UOI$_j$ in column (5). Table~\ref{tab:levels} describes the seniority levels.
+
+\paragraph{Columns.} Column (1) has no controls or fixed effects; controls and fixed effects are added one step at a time: (2) individual and job controls, (3) firm controls, (4) industry effects $\delta_k$, (5) firm effects $\lambda_j$ in place of firm controls and industry, and (6) column (4) with the ratings-only index UOI-2 instead of UOI-hat. We estimate linear probability models, so coefficients read directly as percentage points.
+
+\paragraph{Inference.} Standard errors are clustered by firm $j$. With about 100--125 firms we also report wild-cluster bootstrap $p$-values (9,999 draws; Cameron, Gelbach and Miller, 2008), which are more reliable with this number of clusters. Stars: $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$; stars on $\beta_2$ use the one-sided wild-bootstrap $p$. Section~\ref{sec:v12} adds year-of-$t$ effects and reports two-sided wild-bootstrap $p$-values for every coefficient.
+
+\paragraph{Two designs.} In the main \emph{spell design}, Delayed is fixed at the threshold date $t$ and the outcome is exit within the following 24 months. As a second design we estimate a \emph{person-month hazard model}: each month a spell is observed (2017--2024) is one observation, the outcome is leaving the firm in that month, and Delayed switches on in the month a spell passes its group's P75, so delay is allowed to vary over time. Months-in-grade dummies absorb the baseline hazard. The hazard sample has \hzSpells{} spells, about \hzPM{} million person-months and 127 firms.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Symbols}\label{tab:symbols}
+\begin{tabular}{p{2.6cm}p{12.3cm}}\toprule
+Symbol & Meaning \\\midrule
+$\text{Exit}_{ijt}$ & 1 if individual $i$ leaves firm $j$ within 24 months of date $t$ (individual level) \\
+$\text{Delayed}_{ijt}$ & 1 if spell $i$ has run past its peer P75 wait (Figure~\ref{fig:example}) \\
+$\text{UOI}_j$ & Up-or-out index of firm $j$, in SD units (firm level) \\
+$\beta_1,\ \beta_2,\ \beta_3$ & delay--exit association at the average firm; its change per SD of UOI; UOI--exit association among on-time spells \\
+$X_{ijt},\ \gamma$ & controls and their coefficients \\
+$\delta_k,\ \lambda_j$ & industry and firm fixed effects; $\lambda_j$ absorbs $\text{UOI}_j$ in column (5) \\
+$\varepsilon_{ijt}$ & error; SEs clustered by firm $j$, plus wild-cluster bootstrap $p$ (9,999 draws) \\\bottomrule
+\end{tabular}
+\src{indices: $i$ individual job spell, $j$ firm, $k$ industry, $l$ seniority level, $f$ job family, $t$ threshold date.}
+\end{table}
+
+\section{Results in the original sample}\label{sec:results}
+\emph{This section reports the analysis as first presented: spells that started in 2017 or later, compared with all on-time spells. Section~\ref{sec:v12} revises the sample and the comparison group, and its results take precedence.}
+
+\subsection{First-order effects, definition (a)}
+Table~\ref{tab:spell_a} reports the six columns for definition (a). \textbf{$\beta_1\approx-1$ pp in every column}, and $H_0{:}\ \beta_1=0$ is not rejected (clustered $p$ \spPoneMinA--\spPoneMaxA): in this sample delay on its own does not predict exit. \textbf{$\beta_2\approx+1$ pp per SD of UOI, but only with firm effects}: $+$\spBtwoFiveA{} in column (5) (one-sided clustered $p$ \spPFiveA, wild bootstrap \spWFiveA). It is about zero in columns (1)--(4) and negative with the ratings-only UOI-2 in column (6). $\beta_3$ is positive and significant: higher-UOI firms have more exit among on-time spells. Reading the coefficient, $\beta_2=+1.1$ means that one SD more UOI widens the 24-month exit gap between delayed and on-time spells by 1.1 pp.
+
+\input{generated/tab_spell_a.tex}
+
+\subsection{All four definitions of Delayed}
+Table~\ref{tab:abcd} repeats columns (1), (4) and (5) for all four definitions. $\beta_1$ is close to zero in (a)--(c) and \spBoneFiveD{} pp in (d), the coarsest benchmark. $\beta_2$ is $+1$ to $+2$ pp in (a)--(c) and significant with firm effects: $+$\spBtwoFiveA, $+$\spBtwoFiveB, $+$\spBtwoFiveC{} (one-sided $p$ \spPFiveA, \spPFiveB, \spPFiveC; wild \spWFiveA, \spWFiveB, \spWFiveC). In (b) and (c) it is also significant with industry effects. In (d) it is about zero ($+$\spBtwoFiveD, $p$ \spPFiveD).
+
+\input{generated/tab_abcd.tex}
+
+\subsection{A second design: the person-month hazard model}
+In the spell design Delayed is fixed at the threshold date. In the hazard model it switches on in the month a spell passes its group's P75 (Table~\ref{tab:hazard_a}). $\beta_1$ is more negative: \hzBoneFiveA{} pp per month in definition (a) with firm effects, about \hzBoneImpA{} pp over 24 months, so the longer a spell has been delayed the lower its monthly exit. $\beta_2$ turns negative: \hzBtwoFiveA{} pp per month (about \hzBtwoImpA{} pp over 24 months), and similar in (b)--(d). High-UOI firms have more exit overall, but delay adds less to it.
+
+\input{generated/tab_hazard_a.tex}
+
+\subsection{Complements or substitutes?}
+Two practices are complements if doing both yields more than the sum of each (Milgrom and Roberts, 1995; Athey and Stern, 1998; Ichniowski, Shaw and Prennushi, 1997). The cross-difference $Y(1,1)-Y(0,1)-Y(1,0)+Y(0,0)$ equals $\beta_2$: positive means complements, negative means substitutes. Table~\ref{tab:comp} brings the two designs together. In the spell design $\beta_2>0$ in (a)--(c), but only $+1$ to $+2$ pp per SD, and on the wild-bootstrap $p$ (0.02--0.08) only (c) counts as complements. In the hazard model, high-UOI firms have more exit, but delay adds less of it: the $2\times2$ cross-difference is \crossA, \crossB, \crossC{} and \crossD{} pp per month, so the verdict is substitutes in every cell (Figure~\ref{fig:2x2}). \textbf{The sign changes with the design, so we cannot call it complements.} The hazard verdict also depends on scale. Delay is associated with a monthly hazard that is \hzRatLow\% of the on-time level in low-UOI firms and \hzRatHigh\% in high-UOI firms, for (a)--(d): almost the same proportion. In a logit version with firm effects the interaction is small (\hzLgMin{} to \hzLgMax{} log-odds per SD, clustered $p\le$ \hzLgPMax). ``Substitutes'' therefore mostly reflects the higher baseline exit of high-UOI firms. The model also answers a different question from Section~\ref{sec:v12}: its on-time months are people still \emph{waiting} for promotion, not people already promoted.
+
+\input{generated/tab_comp.tex}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.70\linewidth]{deck_fig6_2x2_hazard.png}
+\caption{Monthly exit hazard (pp) by Delayed and High/Low UOI (above/below the sample median), hazard model, raw means; parallel lines = additive, converging = substitutes}\label{fig:2x2}
+\src{authors' calculations; as in the presentation.}
+\end{figure}
+
+\subsection{Robustness}
+Table~\ref{tab:robust} varies the hazard model. $\beta_2$ is negative in every variation that does not condition on the outcome (\robBtwoMin{} to \robBtwoMax{} pp over 24 months), including P50 and P90 cut-offs, the alternative indices UOI-4 and UOI-2, one spell per person, person-level clustering, a shorter window and the full window. Only when spells that are still open are dropped does it move to about zero (\robOpenMin{} to \robOpenMax{} pp). Because open spells are by construction delayed and not yet exited, that sample is selected on the outcome and is shown for completeness only. In the spell design, column (6) of Tables~\ref{tab:spell_a} and~\ref{tab:spell_bcd} shows that the positive $\beta_2$ depends on the index version: with the ratings-only UOI-2 it is negative or insignificant.
+
+\input{generated/tab_robust.tex}
+
+
+\section{Revisiting the sample, the comparison group and the index}\label{sec:v12}
+This section answers three questions raised in review: which spells the sample rule leaves out, whom delayed employees are compared with, and what the index measures.
+
+\subsection{Where the threshold date falls}
+A spell enters the original sample only if it starts in 2017 or later, passes its peer-group P75 wait, and is then observed for 24 months before the data end in May 2026. That leaves room for a wait of at most \maxPcur{} months. Figure~\ref{fig:t24} plots $t+24$ months for all mid-career spells. Among spells started in 2017 or later, \shLateMin--\shLateMax\% end their follow-up after the data do; the loss is largest at levels 3--4, whose waits are longest, not at the most senior level.
+
+The larger loss has a different cause. Of the \nBench{} mid-career spells with a benchmark, \textbf{\leftBefore{} (\leftPct\%) belong to people who had left the firm before $t$}. No sample rule can recover them, and Section~\ref{sec:before} shows that they matter for H2.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.90\linewidth]{v13_t24_histogram.png}
+\caption{$t+24$ months for all mid-career spells, by seniority level (definition (a))}\label{fig:t24}
+\src{authors' calculations. The 466 spells at level 7 have no usable benchmark and are not shown.}
+\end{figure}
+
+\subsection{A sample selected by the threshold date}
+What needs to fall in 2017 or later is the threshold date, not the start of the spell. Reviews exist only from 2017, and the exit window must lie outside the 2010--16 window used to calibrate UOI-hat; both conditions concern $t$. We therefore keep spells with $t$ between January 2017 and May 2024, whatever year they started. This gives \NrebA{} spells at \firmsReb{} firms, \rebMult{} times the original sample but still only \usedPct\% of mid-career spells (Table~\ref{tab:v12funnel}).
+
+The rebuilt sample is closer to the population on seniority and ladder length, but not on everything (Table~\ref{tab:v12comp}). The share of spells that would have to change level to match the population falls from \mlCur\% to \mlReb\%, and the mean P75 wait rises from \meanPcur{} to \meanPreb{} months (population: \meanPpop). The sector mix is about as far off as before (\msCur\% and \msReb\%). Mean UOI-hat and start cohort move \emph{away} from the population. ``Mid-career'' is also measured at the start of the spell: at $t$ the average person has \expT{} years of experience, and \expOver\% have more than 15.
+
+Two firms dominate. TCS supplies \shTCS\% of the rebuilt sample, and TCS and Infosys together \shTwo\%; the sample is as concentrated as one with about \effFirms{} equal-sized firms. TCS also has the lowest index of all. We therefore report every result with and without them, and read clustered $p$-values with caution.
+
+\input{generated/tab_v12_funnel.tex}
+\input{generated/tab_v12_comp.tex}
+
+\subsection{Whom are delayed employees compared with?}
+Delayed $=0$ mixes people who were promoted, moved sideways or moved down. We classify them by the highest level they reached at the firm by $t$, so that someone who first moved sideways and was then promoted counts as promoted; using only the next job would misclassify \recPct\% of on-time spells. Promotions are \promPct\% of on-time spells (Table~\ref{tab:v13groups}). The idea behind H2 is that delay tells an employee they are not on track, so the main comparison is with peers promoted by $t$.
+
+\input{generated/tab_v13_groups.tex}
+
+\subsection{Results}\label{sec:v13res}
+Table~\ref{tab:v13variants} gives the main estimates and every variant we ran; six-column tables are in the appendix.
+
+\textbf{Delayed employees leave less often.} $\beta_1$ is \mOneA, \mOneB, \mOneC{} and \mOneD{} pp for (a)--(d), with wild-bootstrap $p$ of \mOneWA, \mOneWB, \mOneWC{} and \mOneWD. These refer to a firm with an average index; at the sample's own mean UOI they are \mAtA, \mAtB, \mAtC{} and \mAtD{} pp. The estimate is negative in every variant, but its size varies: among people with at most 15 years of experience at $t$ it is \eOneA{} pp in (a) (wild $p$ \eOneWA) and \eOneB{} to \eOneD{} pp in (b)--(d).
+
+\textbf{There is no evidence that $\beta_2$ is positive, and none that it is reliably negative.} The estimates are \mTwoA, \mTwoB, \mTwoC{} and \mTwoD{} pp per SD, with two-sided wild-bootstrap $p$ of \mTwoWA, \mTwoWB, \mTwoWC{} and \mTwoWD. Without TCS and Infosys they are \xTwoA, \xTwoB, \xTwoC{} and \xTwoD, with much larger standard errors. In a logit version, which compares proportions rather than percentage points, $\beta_2$ is \lgTwoA{} to \lgTwoD{} log-odds (clustered $p$ \lgPC--\lgPA). Recalibrating the index without anyone in the regression sample, or using an index built only from 2017--18 reviews, does not change this reading. Of all the variants, one has a two-sided wild-bootstrap $p$ below 0.05: definition (d) against peers who moved down, and its sign is negative.
+
+\input{generated/tab_v13_variants.tex}
+
+\subsection{Why does the original positive estimate not carry over?}
+The rebuilt sample adds spells that started in 2010--16, on both short and long ladders. Table~\ref{tab:v13three} separates the two. Spells started in 2017 or later (A) give a positive $\beta_2$. Spells started in 2010--16 on \emph{equally short} ladders (B) already give a lower one: the cohort difference B $-$ A is \baMin{} to \baMax{} pp (wild $p$ \baWMin--\baWMax). Moving on to long ladders (C $-$ B) adds \cbMin{} to \cbMax{} pp (wild $p$ \cbWMin--\cbWMax). \textbf{The difference between the samples is therefore linked to start cohort more than to ladder length}, although most of these contrasts are imprecise. Once TCS and Infosys are removed, neither difference can be told apart from zero.
+
+The original result rests on the same two firms (Table~\ref{tab:v13present}). Without them, $\beta_2$ in the original sample moves from \prTwoA{} to \prXA{} in (a) and from \prTwoB{} to \prXB{} in (b). In (c) it stays near \prXC{} but is no longer distinguishable from zero. We therefore do not read either the positive or the negative estimates as a finding about up-or-out culture.
+
+\input{generated/tab_v13_three.tex}
+\input{generated/tab_v13_present.tex}
+
+\subsection{Who leaves before the promotion is late?}\label{sec:before}
+Everything above conditions on still being at the firm at $t$. If up-or-out firms push people out \emph{before} the promotion is formally late, those exits are missing from $\beta_2$. Table~\ref{tab:v13before} looks at what happens first. In the lowest UOI tercile \befLow\% of spells end with the person leaving before $t$, against \befHigh\% in the highest. With controls, one SD of UOI goes with \befAll{} pp more early exit, or \befX{} pp without TCS and Infosys (wild $p$ \befXW), and with fewer promotions. Part of this is built in, because UOI-hat is calibrated on past exit. Even so, the spell design may miss the stage at which up-or-out operates, and it cannot rule H2 out.
+
+\input{generated/tab_v13_before.tex}
+
+\subsection{What does the index measure?}
+Figure~\ref{fig:diag} gives three checks. \emph{Left:} each firm's up-or-out gap, the 24-month exit rate of people not promoted by $t$ minus that of people promoted by $t$, is unrelated to UOI-hat ($r=\gapR$, 95\% interval \gapL{} to \gapH, \gapN{} firms) and to UOI-2 ($r=\gapRt$). This is close to restating that $\beta_2$ is near zero, and about \gapNoise\% of the variation in the gap is sampling noise, so it cannot tell an invalid index from a false hypothesis. \emph{Middle:} firms' annual exit rates are persistent between 2010--16 and 2017--24 ($r=\rPersist$). \emph{Right:} UOI-hat is strongly related to the outcome it was fitted to. Weighted by the number of spells, it correlates \rTarget{} with excess non-promoted exit in 2010--16 and, using the corrected exit coding, \rEarly{} in 2010--16 and \rLate{} for the same measure in 2017--23. Unweighted, the last figure is \rLateU, so this too is driven by large firms.
+
+The index therefore does carry past exit into the regressions. That makes ``high-UOI firms have more exit'' ($\beta_3>0$) partly circular; with the ratings-only UOI-2, $\beta_3$ is small and insignificant in all four definitions (Table~\ref{tab:v13sixp}). It does not mechanically create a $\beta_2$, which compares two groups within a firm. We conclude that $\beta_2$ tests whether \emph{review-based job insecurity} moderates the delay--exit association. Whether it tests up-or-out culture is not established.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{v13_index_diagnostics.png}
+\caption{What the index measures. Left: firm up-or-out gap against UOI-hat and UOI-2. Middle: firm annual exit rate, 2010--16 against 2017--24. Right: UOI-hat against excess non-promoted exit; marker size $\propto\sqrt{\text{spells}}$}\label{fig:diag}
+\src{authors' calculations with the corrected stay-based exit. The gap uses firms with at least 20 spells in each group.}
+\end{figure}
+
+\section{Economic implications}\label{sec:implications}
+\paragraph{What the evidence shows.} (i) \emph{Delayed employees who are still at the firm leave less often than promoted peers}, by \mOneAbsMin--\mOneAbsMax{} pp over 24 months. (ii) \emph{We find no robust evidence for H2.} The interaction with UOI is positive in the original sample and negative in the rebuilt one; neither is robust, and both depend on two large firms. (iii) \emph{The index is not a validated measure of up-or-out culture.} It mostly reflects perceived job security, weighted to fit past exit.
+
+\paragraph{Tournaments and signalling.} The first result does not fit a simple story in which delay is bad news that triggers search, and it runs against Dlugos and Keller (2021), who find more exit after an explicit rejection. Several explanations remain open. Those likely to leave may do so before $t$, so that the delayed are stayers. Promotion may improve outside options. A long wait may not be read as a rejection. And some delayed ``stayers'' may be profiles that were never updated. Our data cannot separate these.
+
+\paragraph{Implications for HR policy.} Two low-cost practices follow from the theory. \emph{Transparent timelines}: publishing typical wait times by level and family helps employees tell a normal delay from a bad signal. \emph{Interim recognition}: pay steps, titles or project roles between promotions may matter for people who are only temporarily delayed. Both are reasonable but untested here, and our estimates do not establish their effect on retention.
+
+\section{Limitations and next steps}\label{sec:limits}
+\begin{itemize}
+\item \textbf{Open spells: stayers or stale profiles?} A spell with no end date and no later job is treated as still running. Such spells are delayed by construction and cannot record an exit; if some are profiles that were never updated, both delay and exit are mismeasured. The data cannot separate the two, and it biases $\beta_1$ downward.
+\item \textbf{Index timing and calibration.} UOI-hat is calibrated on non-promoted exit rates in 2010--16 and its review signals come from 2017--26, which overlap the exit windows. The index therefore assumes that 2017--26 review culture matches the 2010--16 window, and reverse causality (exits shaping later reviews) cannot be ruled out. The calibration exit rates use an earlier exit coding; with the corrected coding the firm rates correlate 0.99.
+\item \textbf{Survival to $t$.} \leftPct\% of mid-career spells end in departure before $t$, more often in high-UOI firms. The spell design says nothing about them.
+\item \textbf{Two dominant firms.} TCS and Infosys are \shTwo\% of the rebuilt sample. With so few effective clusters even the wild bootstrap is only approximately reliable.
+\item \textbf{Index validity.} UOI-hat is fitted to past exit and has not been checked against known up-or-out employers.
+\item \textbf{Slowest ladders.} Our spell panel starts in 2010, so waits above about 172 months are missing from the rebuilt sample. The raw histories go back further: adding \extN{} spells started in 2000--09 (waits up to \extMax{} months) leaves the estimates almost unchanged (Table~\ref{tab:v13variants}).
+\item \textbf{Comparison groups} rely on the vendor seniority field.
+\item \textbf{Analyses not run.} The hazard model has no version with promoted peers as the comparison, and exit before $t$ is studied at one point in time (Table~\ref{tab:v13before}) rather than with a full competing-risks duration model.
+\item \textbf{Associations, not causal effects.} Firm effects remove fixed firm differences, not selection into delay.
+\end{itemize}
+\paragraph{Next steps.} Validate the index on known up-or-out employers; model exit and promotion jointly from the start of the spell; separate stayers from stale profiles; and look for plausibly exogenous variation in promotion timing.
+
+\section*{References}
+\begin{small}
+\begin{itemize}[leftmargin=*,label={}]
+\item Athey, S. and Stern, S. (1998). An empirical framework for testing theories about complementarity in organizational design. NBER WP 6600.
+\item Baker, G., Gibbs, M. and Holmstrom, B. (1994). The internal economics of the firm: evidence from personnel data. \emph{Quarterly Journal of Economics} 109(4).
+\item Benson, A., Li, D. and Shue, K. (2019). Promotions and the Peter Principle. \emph{Quarterly Journal of Economics} 134(4).
+\item Cameron, A.C., Gelbach, J.B. and Miller, D.L. (2008). Bootstrap-based improvements for inference with clustered errors. \emph{Review of Economics and Statistics} 90(3).
+\item Dlugos, K. and Keller, J.R. (2021). Turned down and taking off? Rejection and turnover in internal talent markets. \emph{Academy of Management Journal} 64(1).
+\item Gibbons, R. and Waldman, M. (1999). Careers in organizations: theory and evidence. \emph{Handbook of Labor Economics} 3B.
+\item Ichniowski, C., Shaw, K. and Prennushi, G. (1997). The effects of human resource management practices on productivity. \emph{American Economic Review} 87(3).
+\item Kahn, C. and Huberman, G. (1988). Two-sided uncertainty and ``up-or-out'' contracts. \emph{Journal of Labor Economics} 6(4).
+\item Kaplan, E.L. and Meier, P. (1958). Nonparametric estimation from incomplete observations. \emph{JASA} 53(282).
+\item Lazear, E.P. and Rosen, S. (1981). Rank-order tournaments as optimum labor contracts. \emph{Journal of Political Economy} 89(5).
+\item Li, K., Mai, F., Shen, R. and Yan, X. (2021). Measuring corporate culture using machine learning. \emph{Review of Financial Studies} 34(7).
+\item Milgrom, P. and Roberts, J. (1995). Complementarities and fit. \emph{Journal of Accounting and Economics} 19(2--3).
+\item Rosenbaum, J.E. (1979). Tournament mobility: career patterns in a corporation. \emph{Administrative Science Quarterly} 24(2).
+\item Waldman, M. (1990). Up-or-out contracts: a signaling perspective. \emph{Journal of Labor Economics} 8(2).
+\end{itemize}
+\end{small}
+
+\appendix
+\section{Variable definitions, levels and the index calibration}\label{app:vars}
+\begin{table}[htbp]\centering\footnotesize
+\caption{Controls: level, construction and source}\label{tab:controls}
+\begin{tabular}{p{4.2cm}p{1.8cm}p{9cm}}\toprule
+Control & Level & Construction \\\midrule
+Experience, experience$^2$ & individual & years from career start (earliest spell from 1990, any employer) to this spell's start \\
+Seniority dummies $l$ & job & vendor-coded seniority 1--7 per title spell; lowest level is the reference \\
+Job-family dummies $f$ & job & 11 families from title rules plus a text-based fallback \\
+Log firm size; log review volume & firm & log of workers in the panel; log of the number of reviews \\
+Industry dummies $\delta_k$ & industry & modal 2-digit NAICS over the firm's spells \\\bottomrule
+\end{tabular}
+\end{table}
+
+\input{generated/tab_levels.tex}
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{How UOI-hat is calibrated: review signals and the two-step index}\label{tab:calib}
+\begin{tabular}{p{4cm}p{11cm}}\toprule
+Signal & How it enters \\\midrule
+Promotions rating & reverse-coded: a high rating lowers UOI \\
+Job-security rating & reverse-coded: low security raises UOI \\
+Complaint language & share of reviews with a complaint keyword \\
+Non-promoted exit rate & sets the weights in the 2010--16 calibration; not itself a component \\\midrule
+Step & What it does \\\midrule
+1 $\cdot$ Calibrate & on 2010--16 spells, regress each firm's excess non-promoted exit on its review signals (WLS, 127 firms, $R^2=0.57$) \\
+2 $\cdot$ Fitted value & UOI-hat = what the reviews predict, shrunk toward the sector mean (median reliability 0.70) \\
+Checks & split-half $r=0.98$; UOI-4 and UOI-2 correlate 0.66 and 0.81 with UOI-hat; sector explains 39\% of UOI-hat \\\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\footnotesize Step-1 weights: job security 0.033 ($p<0.001$), promotions 0.022 ($p=0.022$), complaint share $-$0.027 ($p=0.005$), so UOI-hat loads mainly on job security. \emph{Source:} authors' calculations.}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.78\linewidth]{deck_figA1_km_waits.png}
+\caption{Conditional Kaplan--Meier P75 wait (months) by seniority level: (a)--(b) boxes across usable cells, (c)--(d) by job family}\label{fig:km}
+\src{Kaplan and Meier (1958); authors' calculations; as in the presentation.}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.50\linewidth]{deck_fig2_uoi_ranking.png}\hfill\includegraphics[width=0.42\linewidth]{deck_fig4_uoi_vs_delay.png}
+\\[4pt]\includegraphics[width=0.56\linewidth]{deck_fig3_ratings_scatter.png}
+\caption{The descriptive index shown in the presentation (not used in any regression): firm ranking, share Delayed, and the two ratings with its top and bottom 15 firms}\label{fig:oldrank}
+\src{as in the presentation. Its ranking differs substantially from UOI-hat in Figure~\ref{fig:rank}.}
+\end{figure}
+
+\FloatBarrier
+\section{Full regression tables}\label{app:tables}
+Table~\ref{tab:spell_bcd} gives the original sample for definitions (b)--(d). Tables~\ref{tab:v13sixp} and~\ref{tab:v13sixa} give the rebuilt sample.
+\input{generated/tab_spell_bcd.tex}
+
+\input{generated/tab_v13_six_promoted.tex}
+\input{generated/tab_v13_six_all.tex}
+
+\FloatBarrier
+\section{Further checks}\label{app:extra}
+Table~\ref{tab:extra} reports three checks used in Section~\ref{sec:v12}: the interaction on a proportional scale, the effect of classifying promotions by the highest level reached, and the size of the 2000--09 extension.
+\input{generated/tab_extra.tex}
+
+\FloatBarrier
+\section{How the analysis responds to review comments}\label{app:review}
+\begingroup\small
+\begin{longtable}{p{5.2cm}p{10.2cm}}
+\toprule Comment & Response \\\midrule\endhead
+\bottomrule\endfoot
+\multicolumn{2}{l}{\emph{First round: sample, comparison group and index}} \\
+Show where $t+24$ months falls, by level & Figure~\ref{fig:t24}. \\
+Select spells by $t$, not by start; compare the samples; re-run the regressions & Tables~\ref{tab:v12funnel}, \ref{tab:v12comp}, \ref{tab:v13variants}, \ref{tab:v13sixp} and~\ref{tab:v13sixa}. The hazard model already uses spells started from 2010, so its sample is unchanged. \\
+Slow-ladder firms tend to have low UOI & Not visible for UOI-hat: across firms its correlation with the mean P75 wait is \rPUoi{} (95\% interval \rPUl{} to \rPUh). Public-sector firms do have a lower UOI-hat (\psuU{} against \nonpsuU). \\
+Split on-time spells into promoted, sideways and down & Tables~\ref{tab:v13groups} and~\ref{tab:v13variants}; the main comparison is with promoted peers. \\
+Up-or-out gap against the index; firm exit rates over time & Figure~\ref{fig:diag}, left and middle. \\\midrule
+\multicolumn{2}{l}{\emph{Second round: strength of the evidence}} \\
+Ladder length and start cohort are confounded & Table~\ref{tab:v13three}. An earlier draft attributed the change in $\beta_2$ to short ladders; the evidence points to start cohort instead. \\
+Two firms dominate & Tables~\ref{tab:v13variants}--\ref{tab:v13present}, with and without TCS and Infosys and with firms weighted equally. \\
+The index may be a lagged outcome & Figure~\ref{fig:diag}, right. UOI-hat does carry past exit; an earlier draft said otherwise. \\
+A negative $\beta_2$ is not established & Two-sided wild-bootstrap $p$-values in Section~\ref{sec:v12}; proportional scale in Table~\ref{tab:extra}. \\
+Exit before $t$ is ignored & Table~\ref{tab:v13before}. \\
+``Promoted'' used only the next job & Replaced by the highest level reached by $t$ (Table~\ref{tab:extra}). \\
+The sample is not closer to the population on every dimension & Section~\ref{sec:v12} says where it is and is not. \\
+Figures used a different index & Figures~\ref{fig:rank}--\ref{fig:uoidelay} use UOI-hat; the earlier ones are in Figure~\ref{fig:oldrank}. \\
+Regression-sample members appear in the calibration & \ovl\% of calibration spells belong to them; recalibrating without them gives an index correlated \rRecal{} with the original. \\
+No calendar-year effects & Year-of-$t$ effects added throughout Section~\ref{sec:v12}. \\
+Exit rates for 2010 may be empty & They are not: about 602{,}000 stays began before 2010. \\
+Slowest ladders missing & An earlier draft called this a limit of the data. It is a limit of our panel window; the 2000--09 extension relaxes it. \\\midrule
+\multicolumn{2}{l}{\emph{Not done}} \\
+Hazard model against promoted peers & Not built. The hazard model compares delayed people with people still waiting, a different question. \\
+External validation of the index & No list of known up-or-out employers among the 127 firms is available to us. \\
+Full competing-risks duration model & Table~\ref{tab:v13before} covers the question at $t$ only. \\
+Wild-bootstrap stars on $\beta_1$ and $\beta_3$ in Section~\ref{sec:results} & That analysis stored wild $p$-values for $\beta_2$ only. \\
+\end{longtable}
+\endgroup
+\end{document}

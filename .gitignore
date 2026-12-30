@@ -1,0 +1,15 @@
+# data are not redistributed
+data/
+*.parquet
+*.pkl
+*.csv
+*.zip
+# run outputs other than the published workbook and figures
+outputs/
+!v13/outputs/
+outputs_v*/
+*.log
+__pycache__/
+.venv/
+.DS_Store
+.claude/

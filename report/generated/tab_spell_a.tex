@@ -1,0 +1,26 @@
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{Exit within 24 months (pp) on Delayed, UOI and their interaction, definition (a)}\label{tab:spell_a}
+\begin{tabular}{p{4.7cm}*{6}{>{\centering\arraybackslash}p{1.55cm}}}\toprule
+ & (1) & (2) & (3) & (4) & (5) & (6) \\
+ & Baseline & + indiv.\ \& job & + firm controls & + industry $\delta_k$ & firm FE $\lambda_j$ & UOI-2 \\\midrule
+Delayed ($\beta_1$) & $-$0.5 & $-$1.3 & $-$1.6 & $-$1.2 & $-$1.1 & $-$1.3 \\
+ & (1.4) & (1.3) & (1.2) & (1.2) & (1.1) & (1.0) \\
+Delayed $\times$ UOI ($\beta_2$) & 0.2 & 0.6 & 0.5 & 0.8 & 1.1$^{*}$ & $-$1.6 \\
+ & (0.7) & (0.8) & (0.7) & (0.7) & (0.6) & (1.3) \\
+UOI ($\beta_3$) & 3.8$^{***}$ & 3.7$^{***}$ & 4.7$^{***}$ & 4.3$^{***}$ & abs. & 6.8$^{***}$ \\
+ & (0.9) & (0.9) & (1.3) & (1.3) &  & (2.1) \\
+$p$, $H_0{:}\ \beta_1=0$ (clustered) & 0.727 & 0.307 & 0.199 & 0.298 & 0.318 & 0.195 \\
+$p$, $H_0{:}\ \beta_2\le 0$ (clustered, one-sided) & 0.382 & 0.209 & 0.235 & 0.137 & 0.026 & 0.888 \\
+$p$, $H_0{:}\ \beta_2\le 0$ (wild bootstrap) & 0.397 & 0.281 & 0.296 & 0.227 & 0.084 & 0.877 \\
+N (spells) & 14{,}715 & 14{,}715 & 14{,}715 & 14{,}715 & 14{,}715 & 14{,}715 \\
+Firms (clusters) & 118 & 118 & 118 & 118 & 118 & 118 \\
+$R^2$ & 0.014 & 0.030 & 0.031 & 0.040 & 0.058 & 0.037 \\
+\midrule
+UOI version & UOI-hat & UOI-hat & UOI-hat & UOI-hat & UOI-hat & UOI-2 \\
+Individual \& job controls & -- & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ \\
+Firm controls & -- & -- & $\bullet$ & $\bullet$ & abs. & $\bullet$ \\
+Industry effects $\delta_k$ & -- & -- & -- & $\bullet$ & abs. & $\bullet$ \\
+Firm effects $\lambda_j$ & -- & -- & -- & -- & $\bullet$ & -- \\
+\bottomrule\end{tabular}
+\par\smallskip\parbox{\linewidth}{\footnotesize Linear probability model; outcome = 100 $\times$ exit within 24 months of $t$ (pp); P75 cut-off. Standard errors clustered by firm $j$ in parentheses. $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$; stars on $\beta_1$ and $\beta_3$ use the two-sided clustered $p$, stars on $\beta_2$ the one-sided wild-bootstrap $p$ ($H_1{:}\ \beta_2>0$). abs.\ = absorbed by firm effects. Wild bootstrap: wild-cluster restricted, 9,999 Rademacher draws. Column (6) replaces UOI-hat with the ratings-only UOI-2. \emph{Source:} authors' calculations (corrected exit coding; UOI-hat).}
+\end{table}
